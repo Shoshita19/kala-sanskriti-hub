@@ -8,7 +8,7 @@ import TestimonialsSection from '@/components/TestimonialsSection';
 import InteractiveMap from '@/components/InteractiveMap';
 import CallToActionSection from '@/components/CallToActionSection';
 import Footer from '@/components/Footer';
-import QuizPopup from '@/components/QuizPopup';
+
 
 const Index = () => {
   return (
@@ -25,7 +25,7 @@ const Index = () => {
         <CallToActionSection />
       </main>
       <Footer />
-      <QuizPopup />
+      
     </div>
   );
 };
