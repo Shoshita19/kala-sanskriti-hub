@@ -58,14 +58,14 @@ const QuizPopup = () => {
     
     setTimeout(() => {
       if (currentQuestion < quizQuestions.length - 1) {
+        // Move to next question
         setCurrentQuestion(currentQuestion + 1);
         setSelectedAnswer(null);
         setShowResult(false);
       } else {
-        // Quiz completed
+        // Quiz completed - show final score then close
         setTimeout(() => {
-          setIsVisible(false);
-          resetQuiz();
+          closeQuiz();
         }, 3000);
       }
     }, 2000);
@@ -174,14 +174,19 @@ const QuizPopup = () => {
 
         {/* Score */}
         {currentQuestion === quizQuestions.length - 1 && showResult && (
-          <div className="text-center p-4 bg-gradient-cultural rounded-lg">
-            <p className="text-lg font-semibold text-secondary-foreground">
-              Final Score: {score}/{quizQuestions.length}
-            </p>
-            <p className="text-sm text-secondary-foreground/80 mt-1">
-              {score === quizQuestions.length ? 'Perfect! You know your folk art!' : 
-               score >= quizQuestions.length / 2 ? 'Great job! Keep learning!' : 'Keep exploring to learn more!'}
-            </p>
+          <div className="space-y-4">
+            <div className="text-center p-4 bg-gradient-cultural rounded-lg">
+              <p className="text-lg font-semibold text-secondary-foreground">
+                Final Score: {score}/{quizQuestions.length}
+              </p>
+              <p className="text-sm text-secondary-foreground/80 mt-1">
+                {score === quizQuestions.length ? 'Perfect! You know your folk art!' : 
+                 score >= quizQuestions.length / 2 ? 'Great job! Keep learning!' : 'Keep exploring to learn more!'}
+              </p>
+            </div>
+            <Button onClick={closeQuiz} className="btn-heritage w-full">
+              Continue Exploring
+            </Button>
           </div>
         )}
       </div>
