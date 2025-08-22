@@ -2,41 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* KalaSanskriti Design System - Indian Folk Art & Culture Platform */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Cultural Heritage Color Palette */
+    --background: 45 56% 94%; /* Light Cream #FAF3E0 */
+    --foreground: 0 0% 20%; /* Charcoal Gray #333333 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 45 56% 96%;
+    --card-foreground: 0 0% 20%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 45 56% 94%;
+    --popover-foreground: 0 0% 20%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 0 100% 25%; /* Deep Maroon #800000 */
+    --primary-foreground: 45 56% 94%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 45 100% 51%; /* Mustard Yellow #FFC107 */
+    --secondary-foreground: 0 0% 20%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 174 100% 29%; /* Turquoise Blue #009688 */
+    --accent-foreground: 45 56% 94%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 45 56% 90%;
+    --muted-foreground: 16 25% 30%; /* Warm Brown #5D4037 */
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 45 56% 94%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 45 30% 85%;
+    --input: 45 30% 88%;
+    --ring: 0 100% 25%;
 
-    --radius: 0.5rem;
+    /* Cultural Design Tokens */
+    --terracotta: 23 73% 56%; /* Terracotta Orange #E07B39 */
+    --gold: 51 100% 50%; /* Gold #FFD700 */
+    --royal-blue: 231 48% 48%; /* Royal Blue #3F51B5 */
+    --warm-brown: 16 25% 30%; /* Warm Brown #5D4037 */
+
+    /* Gradients */
+    --gradient-heritage: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--terracotta)));
+    --gradient-cultural: linear-gradient(45deg, hsl(var(--secondary)), hsl(var(--gold)));
+    --gradient-earth: linear-gradient(180deg, hsl(var(--background)), hsl(45 40% 88%));
+
+    /* Shadows */
+    --shadow-cultural: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --shadow-warm: 0 5px 20px -5px hsl(var(--terracotta) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--gold) / 0.3);
+
+    /* Animations */
+    --transition-heritage: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-cultural: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +119,96 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Heritage Button Variants */
+  .btn-heritage {
+    @apply bg-gradient-to-r from-primary to-[hsl(var(--terracotta))] text-primary-foreground 
+           hover:shadow-[var(--shadow-cultural)] transition-[var(--transition-heritage)] 
+           rounded-lg px-6 py-3 font-semibold;
+  }
+  
+  .btn-cultural {
+    @apply bg-gradient-to-r from-secondary to-[hsl(var(--gold))] text-secondary-foreground 
+           hover:shadow-[var(--shadow-warm)] transition-[var(--transition-heritage)] 
+           rounded-lg px-6 py-3 font-semibold;
+  }
+
+  .btn-outline-heritage {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground
+           transition-[var(--transition-heritage)] rounded-lg px-6 py-3 font-semibold;
+  }
+
+  /* Cultural Cards */
+  .card-heritage {
+    @apply bg-card border border-border rounded-xl p-6 shadow-[var(--shadow-warm)]
+           hover:shadow-[var(--shadow-cultural)] transition-[var(--transition-cultural)]
+           hover:transform hover:scale-[1.02];
+  }
+
+  /* Interactive Animations */
+  .float-animation {
+    @apply animate-[float_6s_ease-in-out_infinite];
+  }
+
+  .pulse-glow {
+    @apply animate-[pulse-glow_2s_ease-in-out_infinite_alternate];
+  }
+
+  /* Cultural Patterns */
+  .pattern-heritage {
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--gold) / 0.15) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+}
+
+@layer utilities {
+  /* Custom Gradients */
+  .bg-gradient-heritage {
+    background: var(--gradient-heritage);
+  }
+  
+  .bg-gradient-cultural {
+    background: var(--gradient-cultural);
+  }
+  
+  .bg-gradient-earth {
+    background: var(--gradient-earth);
+  }
+
+  /* Text Colors */
+  .text-terracotta {
+    color: hsl(var(--terracotta));
+  }
+  
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  
+  .text-warm-brown {
+    color: hsl(var(--warm-brown));
+  }
+
+  /* Cultural Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0% { box-shadow: 0 0 20px hsl(var(--gold) / 0.4); }
+    100% { box-shadow: 0 0 40px hsl(var(--gold) / 0.8); }
+  }
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
   }
 }
