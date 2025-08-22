@@ -30,6 +30,54 @@ const InteractiveMap = () => {
       description: 'Classical art form with gold foil work depicting Hindu deities.',
       techniques: ['Gold leaf application', 'Natural pigments', 'Religious themes'],
       significance: 'Devotional art with spiritual significance'
+    },
+    'Karnataka': {
+      artform: 'Mysore Painting',
+      description: 'Classical painting style known for intricate details and vibrant colors.',
+      techniques: ['Natural pigments', 'Gold leaf work', 'Fine brushwork'],
+      significance: 'Royal art form depicting deities and court scenes'
+    },
+    'Odisha': {
+      artform: 'Pattachitra',
+      description: 'Traditional scroll painting depicting mythological narratives.',
+      techniques: ['Cloth canvas', 'Natural colors', 'Fine line work'],
+      significance: 'Sacred art form used in Jagannath temples'
+    },
+    'Jammu and Kashmir': {
+      artform: 'Kashmiri Papier-mâché',
+      description: 'Delicate art form creating painted objects from paper pulp.',
+      techniques: ['Paper pulp molding', 'Hand painting', 'Gold detailing'],
+      significance: 'Reflects Persian and Central Asian influences'
+    },
+    'Jharkhand': {
+      artform: 'Sohrai Art',
+      description: 'Tribal wall art celebrating harvest festivals.',
+      techniques: ['Mud and natural pigments', 'Finger painting', 'Animal motifs'],
+      significance: 'Celebrates bond between humans, animals, and nature'
+    },
+    'Rajasthan': {
+      artform: 'Phad Painting',
+      description: 'Epic scroll paintings narrating folk tales and heroic stories.',
+      techniques: ['Hand-spun cloth', 'Natural colors', 'Folk narrative style'],
+      significance: 'Mobile temples for folk deities and storytelling'
+    },
+    'West Bengal': {
+      artform: 'Kalighat Painting',
+      description: 'Folk art depicting mythological and contemporary themes.',
+      techniques: ['Bold brush strokes', 'Water colors', 'Simple compositions'],
+      significance: 'Bridges traditional and modern artistic expressions'
+    },
+    'Gujarat': {
+      artform: 'Rogan Art',
+      description: 'Textile art using castor oil paint on fabric.',
+      techniques: ['Castor oil paint', 'Metal stylus', 'Fabric painting'],
+      significance: 'Ancient craft symbolizing prosperity'
+    },
+    'Kerala': {
+      artform: 'Mural Painting',
+      description: 'Temple art featuring divine figures with distinctive colors.',
+      techniques: ['Natural pigments', 'Lime plaster', 'Divine iconography'],
+      significance: 'Sacred art representing divine stories'
     }
   };
 

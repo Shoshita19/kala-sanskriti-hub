@@ -7,12 +7,12 @@ const Header = () => {
   const [language, setLanguage] = useState('EN');
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Artists', href: '#artists' },
-    { name: 'Stories', href: '#stories' },
-    { name: 'Support', href: '#support' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/' },
+    { name: 'Gallery', href: '/gallery' },
+    { name: 'Artists', href: '/artists' },
+    { name: 'Stories', href: '/stories' },
+    { name: 'Support', href: '/support' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const toggleLanguage = () => {
